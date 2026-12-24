@@ -1,4 +1,2 @@
-"""Decryption helpers – re-exports DIBLECore for backward-compat."""
+"""Decryption helpers – delegates to DIBLECore."""
 from .dible import DIBLECore  # noqa: F401
-
-DIBLEDecryption = DIBLECore

@@ -1,17 +1,26 @@
 [build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
 
 [project]
-name = "dible-lab"
-version = "0.2.0"
-description = "Research-only device-bound lattice KEM experimentation toolkit"
-requires-python = ">=3.11"
+name = "dible"
+version = "2.0.0"
+description = "Experimental device-bound cryptography research toolkit"
+readme = "README.md"
 license = {text = "MIT"}
-classifiers = ["Development Status :: 2 - Pre-Alpha", "Topic :: Security :: Cryptography"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "cryptography>=42",
+    "pycryptodome>=3.20",
+    "click>=8.1",
+    "rich>=13.7",
+    "colorama>=0.4.6",
+    "psutil>=5.9",
+]
 
 [project.scripts]
-dible-lab = "diblelab.cli:main"
+"dible-vault" = "dible_vault_cli:vault"
 
-[tool.setuptools]
-packages = ["diblelab", "research"]
+[tool.setuptools.packages.find]
+where = ["."]
